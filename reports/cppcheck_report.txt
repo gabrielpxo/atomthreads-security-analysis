@@ -1,0 +1,269 @@
+atomport.h:4:0: information: Include file: <stdint.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdint.h>
+^
+atomport.h:5:0: information: Include file: <stddef.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stddef.h>
+^
+atomkernel.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+atomkernel.c:457:21: style: Redundant assignment of 'stack_check' to itself. [selfAssignment]
+        stack_check = stack_check;
+                    ^
+atomkernel.c:766:11: style: Redundant assignment of 'param' to itself. [selfAssignment]
+    param = param;
+          ^
+atomkernel.c:314:5: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+    CRITICAL_END ();
+    ^
+atomkernel.c:241:5: note: _critical_store is assigned
+    CRITICAL_START ();
+    ^
+atomkernel.c:314:5: note: _critical_store is overwritten
+    CRITICAL_END ();
+    ^
+atomkernel.c:478:13: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+            CRITICAL_END ();
+            ^
+atomkernel.c:472:9: note: _critical_store is assigned
+        CRITICAL_START ();
+        ^
+atomkernel.c:478:13: note: _critical_store is overwritten
+            CRITICAL_END ();
+            ^
+atomkernel.c:763:38: style: inconclusive: Function 'atomIdleThread' argument 1 names different: declaration 'data' definition 'param'. [funcArgNamesDifferent]
+static void atomIdleThread (uint32_t param)
+                                     ^
+atomkernel.c:197:38: note: Function 'atomIdleThread' argument 1 names different: declaration 'data' definition 'param'.
+static void atomIdleThread (uint32_t data);
+                                     ^
+atomkernel.c:763:38: note: Function 'atomIdleThread' argument 1 names different: declaration 'data' definition 'param'.
+static void atomIdleThread (uint32_t param)
+                                     ^
+atomkernel.c:935:64: style: Parameter 'tcb_ptr' can be declared as pointer to const [constParameterPointer]
+ATOM_TCB *tcbDequeueEntry (ATOM_TCB **tcb_queue_ptr, ATOM_TCB *tcb_ptr)
+                                                               ^
+atomkernel.c:457:21: style: Variable 'stack_check' is assigned a value that is never used. [unreadVariable]
+        stack_check = stack_check;
+                    ^
+atomkernel.c:766:11: style: Variable 'param' is assigned a value that is never used. [unreadVariable]
+    param = param;
+          ^
+atomkernel.c:538:14: style: The scope of the variable 'stack_ptr' can be reduced. [variableScope]
+    uint8_t *stack_ptr;
+             ^
+atomkernel.c:539:9: style: The scope of the variable 'i' can be reduced. [variableScope]
+    int i;
+        ^
+atomkernel.c:538:14: style: Variable 'stack_ptr' can be declared as pointer to const [constVariablePointer]
+    uint8_t *stack_ptr;
+             ^
+atommutex.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+atommutex.c:256:17: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+                CRITICAL_END ();
+                ^
+atommutex.c:214:13: note: _critical_store is assigned
+            CRITICAL_START ();
+            ^
+atommutex.c:256:17: note: _critical_store is overwritten
+                CRITICAL_END ();
+                ^
+atommutex.c:369:13: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+            CRITICAL_END ();
+            ^
+atommutex.c:359:9: note: _critical_store is assigned
+        CRITICAL_START ();
+        ^
+atommutex.c:369:13: note: _critical_store is overwritten
+            CRITICAL_END ();
+            ^
+atommutex.c:569:13: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+            CRITICAL_END ();
+            ^
+atommutex.c:563:9: note: _critical_store is assigned
+        CRITICAL_START ();
+        ^
+atommutex.c:569:13: note: _critical_store is overwritten
+            CRITICAL_END ();
+            ^
+atommutex.c:710:9: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+        CRITICAL_END ();
+        ^
+atommutex.c:695:9: note: _critical_store is assigned
+        CRITICAL_START ();
+        ^
+atommutex.c:710:9: note: _critical_store is overwritten
+        CRITICAL_END ();
+        ^
+atommutex.c:197:13: style: The scope of the variable 'woken_threads' can be reduced. [variableScope]
+    uint8_t woken_threads = FALSE;
+            ^
+atommutex.c:549:25: style: The scope of the variable 'curr_tcb_ptr' can be reduced. [variableScope]
+    ATOM_TCB *tcb_ptr, *curr_tcb_ptr;
+                        ^
+atommutex.c:549:25: style: Variable 'curr_tcb_ptr' can be declared as pointer to const [constVariablePointer]
+    ATOM_TCB *tcb_ptr, *curr_tcb_ptr;
+                        ^
+atomsem.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+atomsem.c:238:17: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+                CRITICAL_END ();
+                ^
+atomsem.c:196:13: note: _critical_store is assigned
+            CRITICAL_START ();
+            ^
+atomsem.c:238:17: note: _critical_store is overwritten
+                CRITICAL_END ();
+                ^
+atomsem.c:350:25: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+                        CRITICAL_END ();
+                        ^
+atomsem.c:330:9: note: _critical_store is assigned
+        CRITICAL_START ();
+        ^
+atomsem.c:350:25: note: _critical_store is overwritten
+                        CRITICAL_END ();
+                        ^
+atomsem.c:526:17: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+                CRITICAL_END ();
+                ^
+atomsem.c:512:9: note: _critical_store is assigned
+        CRITICAL_START ();
+        ^
+atomsem.c:526:17: note: _critical_store is overwritten
+                CRITICAL_END ();
+                ^
+atomsem.c:670:9: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+        CRITICAL_END ();
+        ^
+atomsem.c:655:9: note: _critical_store is assigned
+        CRITICAL_START ();
+        ^
+atomsem.c:670:9: note: _critical_store is overwritten
+        CRITICAL_END ();
+        ^
+atomsem.c:179:13: style: The scope of the variable 'woken_threads' can be reduced. [variableScope]
+    uint8_t woken_threads = FALSE;
+            ^
+atomqueue.c:94:0: information: Include file: <string.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <string.h>
+^
+atomqueue.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+atomqueue.c:268:17: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+                CRITICAL_END ();
+                ^
+atomqueue.c:226:13: note: _critical_store is assigned
+            CRITICAL_START ();
+            ^
+atomqueue.c:268:17: note: _critical_store is overwritten
+                CRITICAL_END ();
+                ^
+atomqueue.c:422:25: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+                        CRITICAL_END ();
+                        ^
+atomqueue.c:353:9: note: _critical_store is assigned
+        CRITICAL_START ();
+        ^
+atomqueue.c:422:25: note: _critical_store is overwritten
+                        CRITICAL_END ();
+                        ^
+atomqueue.c:458:33: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+                                CRITICAL_END();
+                                ^
+atomqueue.c:452:33: note: _critical_store is assigned
+                                CRITICAL_START();
+                                ^
+atomqueue.c:458:33: note: _critical_store is overwritten
+                                CRITICAL_END();
+                                ^
+atomqueue.c:630:25: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+                        CRITICAL_END ();
+                        ^
+atomqueue.c:559:9: note: _critical_store is assigned
+        CRITICAL_START ();
+        ^
+atomqueue.c:630:25: note: _critical_store is overwritten
+                        CRITICAL_END ();
+                        ^
+atomqueue.c:666:33: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+                                CRITICAL_END();
+                                ^
+atomqueue.c:660:33: note: _critical_store is assigned
+                                CRITICAL_START();
+                                ^
+atomqueue.c:666:33: note: _critical_store is overwritten
+                                CRITICAL_END();
+                                ^
+atomqueue.c:755:9: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+        CRITICAL_END ();
+        ^
+atomqueue.c:737:9: note: _critical_store is assigned
+        CRITICAL_START ();
+        ^
+atomqueue.c:755:9: note: _critical_store is overwritten
+        CRITICAL_END ();
+        ^
+atomqueue.c:209:13: style: The scope of the variable 'woken_threads' can be reduced. [variableScope]
+    uint8_t woken_threads = FALSE;
+            ^
+atomqueue.c:881:57: style: Parameter 'msgptr' can be declared as pointer to const [constParameterPointer]
+static uint8_t queue_insert (ATOM_QUEUE *qptr, uint8_t* msgptr)
+                                                        ^
+atomtimer.c:165:9: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+        CRITICAL_END ();
+        ^
+atomtimer.c:140:9: note: _critical_store is assigned
+        CRITICAL_START ();
+        ^
+atomtimer.c:165:9: note: _critical_store is overwritten
+        CRITICAL_END ();
+        ^
+atomtimer.c:237:9: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+        CRITICAL_END ();
+        ^
+atomtimer.c:205:9: note: _critical_store is assigned
+        CRITICAL_START ();
+        ^
+atomtimer.c:237:9: note: _critical_store is overwritten
+        CRITICAL_END ();
+        ^
+atomtimer.c:378:13: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+            CRITICAL_END ();
+            ^
+atomtimer.c:356:9: note: _critical_store is assigned
+        CRITICAL_START ();
+        ^
+atomtimer.c:378:13: note: _critical_store is overwritten
+            CRITICAL_END ();
+            ^
+atomtimer.c:540:9: style: Variable '_critical_store' is reassigned a value before the old one has been used. [redundantAssignment]
+        CRITICAL_END ();
+        ^
+atomtimer.c:534:9: note: _critical_store is assigned
+        CRITICAL_START ();
+        ^
+atomtimer.c:540:9: note: _critical_store is overwritten
+        CRITICAL_END ();
+        ^
+atomtimer.c:193:17: style: The scope of the variable 'prev_ptr' can be reduced. [variableScope]
+    ATOM_TIMER *prev_ptr, *next_ptr;
+                ^
+atomtimer.c:190:38: style: Parameter 'timer_ptr' can be declared as pointer to const [constParameterPointer]
+uint8_t atomTimerCancel (ATOM_TIMER *timer_ptr)
+                                     ^
+atomtests.h:4:0: information: Include file: <stdio.h> not found. Please note: Cppcheck does not need standard library headers to get proper results. [missingIncludeSystem]
+#include <stdio.h>
+^
+queue1.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+queue1.c:57:0: style: The function 'test_start' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+uint32_t test_start (void)
+^
+nofile:0:0: information: Active checkers: 116/856 (use --checkers-report=<filename> to see details) [checkersReport]
+
